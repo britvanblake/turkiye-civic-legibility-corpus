@@ -42,7 +42,9 @@ body:
     id: medium_material
     attributes:
       label: Sign material / format
+      default: 0
       options:
+        - Select one
         - Carved stone / Marble plaque
         - Enameled metal / Street sign
         - Printed paper / Poster / Transit notice
