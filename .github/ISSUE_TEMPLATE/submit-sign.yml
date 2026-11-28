@@ -1,0 +1,77 @@
+name: Submit a Civic Sign
+description: Contribute a photo and location details of a historical or modern civic sign to the Türkiye Civic Legibility Corpus.
+title: "[SIGN]: <City> - <Brief Description>"
+labels: ["new-submission", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to the **Türkiye Civic Legibility Corpus**! Fill out what you know below. You do not need to know how to code.
+
+  - type: input
+    id: city
+    attributes:
+      label: City & District / Neighborhood
+      description: Where was this sign photographed?
+      placeholder: "e.g., İstanbul (Fatih / Eminönü), Bursa (Osmangazi), or Ankara (Ulus)"
+    validations:
+      required: true
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Approximate address, landmark, or GPS coordinates
+      description: Paste coordinates from Google Maps or describe the nearest building/cross-street.
+      placeholder: "e.g., 41.0165, 28.9834 or Outside Gülhane Park main gate"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: script_types
+    attributes:
+      label: Scripts visible on the sign
+      description: Select all scripts shown in your photo.
+      options:
+        - label: Modern Turkish (Latin alphabet)
+        - label: Ottoman Turkish (Arabic script)
+        - label: Karamanlidika (Turkish in Greek script)
+        - label: Armeno-Turkish (Turkish in Armenian script)
+        - label: Multilingual (English, Arabic, Russian, etc.)
+
+  - type: dropdown
+    id: medium_material
+    attributes:
+      label: Sign material / format
+      options:
+        - Carved stone / Marble plaque
+        - Enameled metal / Street sign
+        - Printed paper / Poster / Transit notice
+        - Digital screen / Kiosk
+        - Hand-painted / Stenciled
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: photo_upload
+    attributes:
+      label: Sign photo
+      description: Drag and drop your photo file directly into the box below. Please blur or crop out faces, license plates, and personal or sensitive information.
+      placeholder: "Drag and drop your image here..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Transcription, translation, or context notes (optional)
+      description: Share what the sign says, approximate year, or how it guides pedestrians/users.
+      placeholder: "e.g., Dual-script plaque above doorway showing both Ottoman and post-1928 Latin lettering."
+
+  - type: checkboxes
+    id: license_agreement
+    attributes:
+      label: Open-Source License Agreement
+      options:
+        - label: I confirm I took this photo myself and agree to release it under a Creative Commons CC BY-SA 4.0 license.
+          required: true
