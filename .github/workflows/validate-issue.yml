@@ -1,0 +1,21 @@
+name: Validate Civic Sign Submission
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  check-material:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || '';
+            if (body.includes('### Sign Material / Format\n\nSelect one')) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: 'Thanks for submitting! Please edit your issue above to choose a **Sign material / Format** instead of "Select one" so we can index your sign.'
+              });
+            }
